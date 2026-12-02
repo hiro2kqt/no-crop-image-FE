@@ -97,15 +97,16 @@ export const getDownloadUrl = (filename) => {
   return `${API_BASE_URL}/api/process/download/${filename}`;
 };
 
-export const uploadFileWithChunks = async (file, onProgress) => {
+export const uploadFileWithChunks = async (file, onProgress, filename = file.name, shouldStop) => {
   const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
   
   // Step 1: Initialize upload
-  const { uploadId } = await initializeUpload(file.name, totalChunks, file.size);
+  const { uploadId } = await initializeUpload(filename, totalChunks, file.size);
   
   try {
     // Step 2: Upload all chunks
     for (let i = 0; i < totalChunks; i++) {
+      if (shouldStop?.()) throw new Error('Cancelled');
       const start = i * CHUNK_SIZE;
       const end = Math.min(start + CHUNK_SIZE, file.size);
       const chunk = file.slice(start, end);
@@ -255,6 +256,75 @@ export const uploadAndCreateLayout = async (files, layoutConfig, imageSettings, 
   } catch (error) {
     throw error;
   }
+};
+
+// ---------- Video frame extraction (server side, ffmpeg) ----------
+
+export const openVideo = async (uploadId, filename) => {
+  try {
+    const response = await api.post('/api/video/open', { uploadId, filename });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.error || 'Failed to open video on server');
+  }
+};
+
+export const startVideoOverview = async (id) => {
+  try {
+    const response = await api.post(`/api/video/${id}/overview`);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.error || 'Failed to start overview');
+  }
+};
+
+export const startVideoProxy = async (id, start, end, height) => {
+  try {
+    const response = await api.post(`/api/video/${id}/proxy`, { start, end, height });
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.error || 'Failed to start preview build');
+  }
+};
+
+/** Poll a video job until it is done; onProgress(percent, status) */
+export const waitVideoJob = async (id, jobId, onProgress, shouldStop) => {
+  for (;;) {
+    if (shouldStop?.()) throw new Error('Cancelled');
+    let job;
+    try {
+      job = (await api.get(`/api/video/${id}/jobs/${jobId}`)).data;
+    } catch (error) {
+      throw new Error(error.response?.data?.error || 'Failed to get job status');
+    }
+    onProgress?.(job.progress, job.status);
+    if (job.status === 'done') return { url: getVideoJobFileUrl(id, jobId), start: job.start || 0 };
+    if (job.status === 'error') throw new Error(job.error || 'Video processing failed');
+    await new Promise((r) => setTimeout(r, 700));
+  }
+};
+
+export const getVideoJobFileUrl = (id, jobId) => `${API_BASE_URL}/api/video/${id}/jobs/${jobId}/file`;
+
+/** Exact frame from the original file. format: png | png16 | jpeg | preview */
+export const fetchVideoFrame = async (id, time, format, signal) => {
+  const url = `${API_BASE_URL}/api/video/${id}/frame?t=${Math.max(0, time).toFixed(6)}&format=${format}`;
+  const response = await fetch(url, { signal });
+  if (!response.ok) {
+    let message = 'Failed to extract frame';
+    try {
+      message = (await response.json()).error || message;
+    } catch {
+      /* not JSON */
+    }
+    throw new Error(message);
+  }
+  return response.blob();
+};
+
+export const deleteVideo = (id) => {
+  // keepalive so it also works while the page is closing
+  return fetch(`${API_BASE_URL}/api/video/${id}`, { method: 'DELETE', keepalive: true }).catch(() => {});
 };
 
 export default api;

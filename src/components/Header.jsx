@@ -25,6 +25,12 @@ function Header() {
           >
             Layout Creator
           </Link>
+          <Link
+            to="/frames"
+            className={`nav-link ${location.pathname === '/frames' ? 'active' : ''}`}
+          >
+            Frame Extractor
+          </Link>
           <div className="header-actions">
             <a
               href="https://github.com/hiro2k-dev"

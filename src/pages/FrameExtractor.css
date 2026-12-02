@@ -1,0 +1,509 @@
+.fx-container {
+  width: 90vw;
+  max-width: 1400px;
+  height: calc(90vh - 80px);
+  min-height: 520px;
+  margin: 1rem auto;
+  background: #f7f9fc;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(59, 130, 246, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  color: #1e293b;
+}
+
+.fx-container button {
+  background: #fff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.fx-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fx-work-video {
+  /* Must stay rendered (not display:none) so frames keep being presented */
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fx-file-input {
+  display: none;
+}
+
+/* Error toast */
+.fx-error {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border: 2px solid #ef4444;
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.25);
+  max-width: 90%;
+}
+
+.fx-container .fx-error-close {
+  border: none;
+  background: none;
+  color: #b91c1c;
+  font-size: 1.2rem;
+  padding: 0 0.25rem;
+}
+
+/* Empty state / drop zone */
+.fx-drop {
+  flex: 1;
+  margin: 2rem;
+  border: 2px dashed #93c5fd;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.fx-drop:hover,
+.fx-drop.dragging {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.fx-drop-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.fx-drop-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.fx-drop-hint {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+  max-width: 420px;
+}
+
+/* Two-column layouts */
+.fx-select,
+.fx-scrub {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.fx-player-wrap,
+.fx-viewer {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  padding: 1rem;
+}
+
+.fx-player-wrap {
+  justify-content: center;
+  align-items: center;
+}
+
+.fx-player {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+}
+
+.fx-panel {
+  width: 320px;
+  flex-shrink: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #fff;
+  border-left: 1px solid #e2e8f0;
+}
+
+.fx-panel-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1d4ed8;
+  margin-top: 0.5rem;
+}
+
+.fx-meta {
+  font-size: 0.8rem;
+  color: #64748b;
+  word-break: break-all;
+}
+
+.fx-seg-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.fx-seg-row input {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font-family: monospace;
+}
+
+.fx-seg-info {
+  font-size: 0.85rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.fx-seg-info.warn {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.fx-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.fx-chips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.fx-container .fx-chip.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.fx-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.fx-container .fx-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.fx-container .fx-secondary {
+  background: #f1f5f9;
+}
+
+.fx-container .fx-link-btn {
+  border: none;
+  background: none;
+  color: #2563eb;
+  padding: 0.2rem 0;
+  text-align: left;
+}
+
+.fx-building {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fx-progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fx-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  transition: width 0.2s;
+}
+
+/* Viewer */
+.fx-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: none;
+}
+
+.fx-stage.zoomed {
+  cursor: grab;
+}
+
+.fx-stage.zoomed:active {
+  cursor: grabbing;
+}
+
+.fx-frame {
+  position: relative;
+  flex-shrink: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fx-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(100, 116, 139, 0.85);
+  color: #fff;
+  pointer-events: none;
+}
+
+.fx-badge.hd {
+  background: rgba(22, 163, 74, 0.9);
+}
+
+.fx-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.fx-scrubber,
+.fx-zoom-slider {
+  flex: 1;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.fx-scrubber {
+  height: 24px;
+}
+
+.fx-container .fx-step {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fx-timecode {
+  display: flex;
+  justify-content: space-between;
+  color: #cbd5e1;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.fx-zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fx-zoom-value {
+  font-family: monospace;
+  font-size: 0.85rem;
+  width: 48px;
+  text-align: right;
+}
+
+.fx-keys {
+  font-size: 0.75rem;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+.fx-keys kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 4px;
+  margin-right: 2px;
+  border: 1px solid #cbd5e1;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.fx-shots-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fx-shots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fx-shot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.fx-shot img {
+  width: 72px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #0f172a;
+}
+
+.fx-shot-info {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.75rem;
+}
+
+.fx-shot-time {
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.fx-shot-size {
+  color: #64748b;
+}
+
+.fx-shot-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.fx-container .fx-shot-actions button {
+  padding: 0.2rem 0.45rem;
+}
+
+.fx-footer-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.fx-footer-actions button {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .fx-container {
+    height: auto;
+    width: 96vw;
+  }
+
+  .fx-select,
+  .fx-scrub {
+    flex-direction: column;
+  }
+
+  .fx-player-wrap,
+  .fx-viewer {
+    height: 60vh;
+  }
+
+  .fx-panel {
+    width: auto;
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+  }
+}
+
+/* Checking / server preparation */
+.fx-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fx-center-box {
+  width: min(420px, 90%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.12);
+}
+
+.fx-note {
+  font-size: 0.75rem;
+  color: #92400e;
+  background: #fef3c7;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
